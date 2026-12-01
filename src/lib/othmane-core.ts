@@ -176,6 +176,6 @@ export async function executeOthmane(
                 'erreur', ${e instanceof Error ? e.message.slice(0, 500) : "inconnue"})
       `;
     } catch {}
-    return { outcome: { ok: false, error: "L'agent n'a pas pu répondre. Réessaie dans un instant." }, agentRunId: null };
+    return { outcome: { ok: false, error: "L'agent n'a pas pu répondre. Réessayez dans un instant." }, agentRunId: null };
   }
 }

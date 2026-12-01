@@ -121,7 +121,7 @@ export async function executeKarima(
   const echec = (error: string) => ({ outcome: { ok: false as const, error }, agentRunId: null });
 
   const validationId = Number(input.validationId);
-  if (!Number.isInteger(validationId) || validationId <= 0) return echec("Choisis d'abord un devis validé.");
+  if (!Number.isInteger(validationId) || validationId <= 0) return echec("Choisissez d'abord un devis validé.");
 
   const agents = await sql`SELECT id, name FROM agents WHERE slug = 'karima'`;
   const agent = agents[0];
@@ -175,7 +175,7 @@ export async function executeKarima(
       politique = await getPolitiqueActive(orgId);
     } catch (e) {
       console.error("executeKarima politique", e);
-      return echec("Politique tarifaire illisible (erreur technique). Réessaie dans un instant.");
+      return echec("Politique tarifaire illisible (erreur technique). Réessayez dans un instant.");
     }
     const controle = controlerFacture(politique, ctrlDevis, devis.remise_pct, val.nadia_run_id as number);
     if (controle.verdict !== "Conforme") {
@@ -214,9 +214,9 @@ export async function executeKarima(
     const adresse = saisie.adresse || String(compte?.adresse ?? "");
     const referenceCommande = nettoyer(input.referenceCommande);
 
-    if (!ice) return echec(`ICE du client manquant : saisis l'ICE de ${devis.client} pour pouvoir facturer.`);
+    if (!ice) return echec(`ICE du client manquant : saisissez l'ICE de ${devis.client} pour pouvoir facturer.`);
     if (!ICE.test(ice)) return echec("L'ICE du client comporte 15 chiffres.");
-    if (!adresse) return echec(`Adresse du client manquante : saisis l'adresse de ${devis.client}.`);
+    if (!adresse) return echec(`Adresse du client manquante : saisissez l'adresse de ${devis.client}.`);
     if (adresse.length > 300) return echec("Adresse du client trop longue (300 caractères maximum).");
     if (identifiantFiscal.length > 120 || rc.length > 120) return echec("IF ou RC du client trop long (120 caractères maximum).");
     if (referenceCommande.length > 120) return echec("Référence de commande trop longue (120 caractères maximum).");
@@ -321,7 +321,7 @@ export async function executeKarima(
       try {
         await sql`DELETE FROM factures WHERE id = ${factureId} AND org_id = ${orgId} AND statut = 'brouillon'`;
       } catch {}
-      return { outcome: { ok: false, error: "La facture n'a pas pu être soumise à l'approbation. Réessaie dans un instant." }, agentRunId };
+      return { outcome: { ok: false, error: "La facture n'a pas pu être soumise à l'approbation. Réessayez dans un instant." }, agentRunId };
     }
 
     try {
@@ -361,7 +361,7 @@ export async function executeKarima(
                 'erreur', ${e instanceof Error ? e.message.slice(0, 500) : "inconnue"})
       `;
     } catch {}
-    return echec("La facture n'a pas pu être préparée. Réessaie dans un instant.");
+    return echec("La facture n'a pas pu être préparée. Réessayez dans un instant.");
   }
 }
 

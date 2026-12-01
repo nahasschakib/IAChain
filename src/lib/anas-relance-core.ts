@@ -78,7 +78,7 @@ export async function executeAnasRelance(
   const echec = (error: string) => ({ outcome: { ok: false as const, error }, agentRunId: null });
 
   const salmaRunId = Number(input.salmaRunId);
-  if (!Number.isInteger(salmaRunId)) return echec("Choisis d'abord une proposition à relancer.");
+  if (!Number.isInteger(salmaRunId)) return echec("Choisissez d'abord une proposition à relancer.");
   const jours = Number(input.joursSilence);
   if (!Number.isInteger(jours) || jours < JOURS_MIN || jours > JOURS_MAX)
     return echec(`Nombre de jours sans réponse : un entier entre ${JOURS_MIN} et ${JOURS_MAX}.`);
@@ -236,6 +236,6 @@ export async function executeAnasRelance(
                 'erreur', ${e instanceof Error ? e.message.slice(0, 500) : "inconnue"})
       `;
     } catch {}
-    return echec("La relance n'a pas pu être préparée. Réessaie dans un instant.");
+    return echec("La relance n'a pas pu être préparée. Réessayez dans un instant.");
   }
 }

@@ -40,13 +40,13 @@ export async function executeAnasNurturing(
   const echec = (error: string) => ({ outcome: { ok: false as const, error }, agentRunId: null });
 
   const client = String(input.client ?? "").replace(/\s+/g, " ").trim();
-  if (client.length < 2 || client.length > 120) return echec("Indique le nom du prospect (2 à 120 caractères).");
+  if (client.length < 2 || client.length > 120) return echec("Indiquez le nom du prospect (2 à 120 caractères).");
   const theme = String(input.theme ?? "").replace(/\s+/g, " ").trim();
   if (theme.length > 120) return echec("Le thème est limité à 120 caractères.");
-  if (!(MATURITES as readonly string[]).includes(input.maturite)) return echec("Choisis la maturité du prospect.");
+  if (!(MATURITES as readonly string[]).includes(input.maturite)) return echec("Choisissez la maturité du prospect.");
   const maturite = input.maturite as Maturite;
   const canaux = CANAUX.filter((c) => (input.canaux ?? []).includes(c));
-  if (canaux.length === 0) return echec("Choisis au moins un canal.");
+  if (canaux.length === 0) return echec("Choisissez au moins un canal.");
   const nb = Number(input.nbTouches);
   if (!Number.isInteger(nb) || nb < NB_MIN || nb > NB_MAX) return echec(`Nombre de touches : un entier entre ${NB_MIN} et ${NB_MAX}.`);
   const registre = (REGISTRES_NURTURING as readonly string[]).includes(input.registre)
@@ -211,6 +211,6 @@ export async function executeAnasNurturing(
                 'erreur', ${e instanceof Error ? e.message.slice(0, 500) : "inconnue"})
       `;
     } catch {}
-    return echec("La séquence n'a pas pu être préparée. Réessaie dans un instant.");
+    return echec("La séquence n'a pas pu être préparée. Réessayez dans un instant.");
   }
 }

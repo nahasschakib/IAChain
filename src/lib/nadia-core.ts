@@ -58,7 +58,7 @@ export async function executeNadia(
   const echec = (error: string) => ({ outcome: { ok: false as const, error }, agentRunId: null });
 
   const salmaRunId = Number(input.salmaRunId);
-  if (!Number.isInteger(salmaRunId)) return echec("Choisis d'abord une proposition de Salma.");
+  if (!Number.isInteger(salmaRunId)) return echec("Choisissez d'abord une proposition de Salma.");
   const executionId = Number.isInteger(Number(input.executionId)) && Number(input.executionId) > 0 ? Number(input.executionId) : null;
   const motifException = String(input.motifException ?? "").replace(/\s+/g, " ").trim();
   const commentaire = String(input.commentaire ?? "").trim();
@@ -83,7 +83,7 @@ export async function executeNadia(
     politique = await getPolitiqueActive(orgId);
   } catch (e) {
     console.error("executeNadia politique", e);
-    return echec("Politique tarifaire illisible (erreur technique). Réessaie dans un instant.");
+    return echec("Politique tarifaire illisible (erreur technique). Réessayez dans un instant.");
   }
 
   // Segment : celui de la proposition prime ; un segment choisi n'est accepté que s'il existe dans la politique.
@@ -210,6 +210,6 @@ export async function executeNadia(
                 'erreur', ${e instanceof Error ? e.message.slice(0, 500) : "inconnue"})
       `;
     } catch {}
-    return echec("Le contrôle n'a pas pu être enregistré. Réessaie dans un instant.");
+    return echec("Le contrôle n'a pas pu être enregistré. Réessayez dans un instant.");
   }
 }

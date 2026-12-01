@@ -115,7 +115,7 @@ export async function proposerLignesSalma(
                 'erreur', ${e instanceof Error ? e.message.slice(0, 500) : "inconnue"})
       `;
     } catch {}
-    return echec("L'agent n'a pas pu répondre. Réessaie dans un instant.");
+    return echec("L'agent n'a pas pu répondre. Réessayez dans un instant.");
   }
 }
 
@@ -260,6 +260,6 @@ export async function executeSalma(
                 'erreur', ${e instanceof Error ? e.message.slice(0, 500) : "inconnue"})
       `;
     } catch {}
-    return echec("L'agent n'a pas pu répondre. Réessaie dans un instant.");
+    return echec("L'agent n'a pas pu répondre. Réessayez dans un instant.");
   }
 }

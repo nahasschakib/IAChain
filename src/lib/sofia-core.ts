@@ -64,7 +64,7 @@ export async function executeSofia(
     raw = zone === "Maroc" ? keepMoroccoRelevant(Array.from(byUrl.values())) : Array.from(byUrl.values());
   } catch (e) {
     console.error("executeSofia brave", e);
-    return { outcome: { ok: false, error: "La recherche web a échoué. Réessaie dans un instant." }, agentRunId: null };
+    return { outcome: { ok: false, error: "La recherche web a échoué. Réessayez dans un instant." }, agentRunId: null };
   }
 
   if (raw.length === 0) {
@@ -146,6 +146,6 @@ export async function executeSofia(
                 'erreur', ${e instanceof Error ? e.message.slice(0, 500) : "inconnue"})
       `;
     } catch {}
-    return { outcome: { ok: false, error: "L'agent n'a pas pu répondre. Réessaie dans un instant." }, agentRunId: null };
+    return { outcome: { ok: false, error: "L'agent n'a pas pu répondre. Réessayez dans un instant." }, agentRunId: null };
   }
 }

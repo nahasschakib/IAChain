@@ -109,7 +109,7 @@ export async function executeIlyas(
     return {
       outcome: {
         ok: false,
-        error: "La recherche web a échoué. Réessaie dans un instant.",
+        error: "La recherche web a échoué. Réessayez dans un instant.",
       },
       agentRunId: null,
     };
@@ -257,7 +257,7 @@ export async function executeIlyas(
     return {
       outcome: {
         ok: false,
-        error: "L'agent n'a pas pu répondre. Réessaie dans un instant.",
+        error: "L'agent n'a pas pu répondre. Réessayez dans un instant.",
       },
       agentRunId: null,
     };

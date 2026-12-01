@@ -209,7 +209,7 @@ export async function runProspectToCash(
     try {
       await finish(ctx.orgId, executionId, "echoue", 0, "yasmine");
     } catch {}
-    return { ok: false, error: "La chaîne a échoué. Réessaie dans un instant." };
+    return { ok: false, error: "La chaîne a échoué. Réessayez dans un instant." };
   }
 }
 
