@@ -36,7 +36,8 @@ export default async function AppShell(props: {
             SELECT COUNT(*)::int AS n FROM tenants WHERE is_platform = false AND status = 'en_attente'
           `;
           clientsEnAttente = Number(clients[0]?.n ?? 0);
-        } catch {
+        } catch (e) {
+          console.error("AppShell clients en attente", e);
           clientsEnAttente = 0;
         }
         try {
@@ -44,12 +45,14 @@ export default async function AppShell(props: {
             SELECT COUNT(*)::int AS n FROM org_permission_requests WHERE status = 'en_attente'
           `;
           permissionsCount = Number(demandes[0]?.n ?? 0);
-        } catch {
+        } catch (e) {
+          console.error("AppShell demandes de permission", e);
           permissionsCount = 0;
         }
       }
     }
-  } catch {
+  } catch (e) {
+    console.error("AppShell approbations", e);
     approvalsCount = 0;
   }
 

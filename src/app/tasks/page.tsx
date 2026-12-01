@@ -4,6 +4,7 @@ import { sql } from "@/lib/db";
 import { getTenantContext } from "@/lib/tenant";
 import { listerDossiersChaine } from "@/lib/salma-chaine";
 
+
 const CARD_SHADOW = "0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04)";
 
 function formatDate(date: Date): string {
@@ -59,6 +60,7 @@ export default async function TasksPage() {
   const { orgId } = ctx;
 
   const actions: Action[] = [];
+  let erreurChargement = false;
 
   // 1) Dossiers de la chaîne qui attendent les lignes de Salma : l'action la plus en amont, donc la première.
   try {
@@ -79,6 +81,7 @@ export default async function TasksPage() {
     }
   } catch (e) {
     console.error("TasksPage dossiers", e);
+    erreurChargement = true;
   }
   // 1 bis) Factures refusées par Karima : le motif et l'action corrective restent visibles
   // tant que le devis n'a pas de facture (hors facture rejetée). Réservé aux administrateurs.
@@ -113,6 +116,7 @@ export default async function TasksPage() {
       }
     } catch (e) {
       console.error("TasksPage refus facture", e);
+      erreurChargement = true;
     }
   }
 
@@ -161,7 +165,24 @@ export default async function TasksPage() {
           à la bonne étape, sans passer par les agents ni les workflows.
         </div>
 
-        {actions.length === 0 && (
+        {erreurChargement && (
+          <div
+            style={{
+              color: "var(--graphite)",
+              fontSize: 13,
+              background: "var(--surface)",
+              border: "1px solid var(--line)",
+              borderRadius: 14,
+              padding: "16px 22px",
+              boxShadow: CARD_SHADOW,
+            }}
+          >
+            <strong>Une partie de cette liste n&apos;a pas pu être chargée (erreur technique).</strong> Rechargez la page ; si
+            ce message revient, contactez l&apos;équipe IAChain.
+          </div>
+        )}
+
+        {actions.length === 0 && !erreurChargement && (
           <div
             style={{
               color: "var(--graphite)",
