@@ -135,7 +135,7 @@ export default async function AnalyticsPage() {
             ROI des agents →
           </Link>
         </div>
-                {/* EXÉCUTIONS DU MOIS */}
+        {/* EXÉCUTIONS DU MOIS */}
         <div
           style={{
             background: "var(--surface)",
@@ -269,7 +269,7 @@ export default async function AnalyticsPage() {
             ))}
           </div>
         </div>
-                {/* COÛT ET TEMPS GAGNÉ (7 JOURS) */}
+        {/* COÛT ET TEMPS GAGNÉ (7 JOURS) */}
         <div
           style={{
             background: "var(--surface)",

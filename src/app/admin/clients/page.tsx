@@ -38,6 +38,7 @@ export default async function AdminClientsPage() {
   } catch (e) {
     console.error("AdminClientsPage compteurs", e);
   }
+
   const clients: ClientItem[] = rows.map((r) => {
     const executions = compteurs
       ? etatQuota(compteurs.get(r.org_id as string) ?? 0)

@@ -29,7 +29,7 @@ export default async function AppShell(props: {
         SELECT COUNT(*)::int AS n FROM approvals
         WHERE org_id = ${t.ctx.orgId} AND status = 'en_attente'
       `;
-           approvalsCount = Number(rows[0]?.n ?? 0);
+      approvalsCount = Number(rows[0]?.n ?? 0);
       if (t.ctx.isPlatformAdmin) {
         try {
           const clients = await sql`
@@ -56,7 +56,7 @@ export default async function AppShell(props: {
     approvalsCount = 0;
   }
 
-    return (
+  return (
     <AppShellClient
       {...props}
       approvalsCount={approvalsCount}
