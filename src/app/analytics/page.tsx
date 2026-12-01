@@ -227,6 +227,11 @@ export default async function AnalyticsPage() {
               height: 110,
             }}
           >
+            {activity.length === 0 && (
+              <div style={{ fontSize: 12, color: "var(--graphite)", alignSelf: "flex-start" }}>
+                Aucune activité sur les 7 derniers jours.
+              </div>
+            )}
             {activity.map((a) => (
               <div
                 key={a.day}
