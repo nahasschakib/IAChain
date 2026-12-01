@@ -2,6 +2,8 @@ import Link from "next/link";
 import AppShell from "@/components/AppShell";
 import { sql } from "@/lib/db";
 import { getTenantContext } from "@/lib/tenant";
+import { compterExecutionsDuMois } from "@/lib/quota-executions";
+import { etatQuota } from "@/lib/quota-regle";
 
 const CARD_SHADOW = "0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04)";
 const ICON_BADGE_BG = "linear-gradient(135deg, var(--steel-tint), #cddce7)";
@@ -20,6 +22,23 @@ function formatMinutes(min: number): string {
 
 export default async function AnalyticsPage() {
   const { orgId } = await getTenantContext();
+  let quota = etatQuota(Number.NaN);
+  try {
+    const compteurs = await compterExecutionsDuMois([orgId]);
+    quota = etatQuota(compteurs.get(orgId) ?? 0);
+  } catch (e) {
+    console.error("AnalyticsPage quota", e);
+  }
+  const couleurQuota =
+    quota.niveau === "depasse" ? "#b91c1c" : quota.niveau === "alerte" ? "var(--amber)" : "var(--steel)";
+  const messageQuota =
+    quota.niveau === "depasse"
+      ? "Plafond mensuel atteint : contactez l'équipe IAChain pour un pack supplémentaire."
+      : quota.niveau === "alerte"
+        ? "Vous approchez du plafond mensuel."
+        : quota.niveau === "inconnu"
+          ? "Compteur indisponible pour le moment."
+          : null;
     const [activityByDay, approvalStats, deliverablesByKind, valueByAgent] = await Promise.all([
     sql`
       SELECT to_char(created_at, 'DD/MM') AS day, COUNT(*) AS total
@@ -116,6 +135,41 @@ export default async function AnalyticsPage() {
             ROI des agents →
           </Link>
         </div>
+                {/* EXÉCUTIONS DU MOIS */}
+        <div
+          style={{
+            background: "var(--surface)",
+            border: "1px solid var(--line)",
+            borderRadius: 14,
+            padding: 22,
+            boxShadow: CARD_SHADOW,
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 8 }}>
+            <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 15 }}>
+              Exécutions du mois
+            </span>
+            <span style={{ fontSize: 28, fontWeight: 700, color: quota.niveau === "inconnu" ? "var(--graphite)" : couleurQuota }}>
+              {quota.niveau === "inconnu"
+                ? "—"
+                : `${new Intl.NumberFormat("fr-FR").format(quota.compte)} / ${new Intl.NumberFormat("fr-FR").format(quota.plafond)}`}
+            </span>
+          </div>
+          {quota.niveau !== "inconnu" && (
+            <div style={{ height: 8, borderRadius: 4, background: "var(--line)", marginTop: 12, overflow: "hidden" }}>
+              <div style={{ width: `${Math.min(100, quota.pourcentage)}%`, height: "100%", background: couleurQuota }} />
+            </div>
+          )}
+          {messageQuota && (
+            <div style={{ fontSize: 13, color: quota.niveau === "inconnu" ? "var(--graphite)" : couleurQuota, marginTop: 10, fontWeight: 600 }}>
+              {messageQuota}
+            </div>
+          )}
+          <div style={{ fontSize: 12, color: "var(--graphite)", marginTop: 8 }}>
+            Seules les exécutions réussies sont comptées. Le compteur repart de zéro le 1er de chaque mois.
+          </div>
+        </div>
+
         {/* ACTIVITÉ 7 JOURS */}
         <div
           style={{
