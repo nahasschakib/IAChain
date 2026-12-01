@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { activerEssai, enregistrerPaiement, reactiverClient, suspendreClient } from "@/lib/clients-actions";
+import type { EtatQuota } from "@/lib/quota-regle";
 
 export type ClientItem = {
   orgId: string;
@@ -9,6 +10,7 @@ export type ClientItem = {
   statut: "attente" | "essai" | "paye" | "echu" | "suspendu";
   etat: string;
   inscrit: string;
+  executions: EtatQuota;
 };
 
 export type PaiementItem = {
@@ -30,6 +32,22 @@ const COULEURS: Record<ClientItem["statut"], string> = {
   suspendu: "#b91c1c",
 };
 
+const COULEURS_QUOTA: Record<EtatQuota["niveau"], string> = {
+  ok: "var(--muted-foreground)",
+  alerte: "var(--amber)",
+  depasse: "#b91c1c",
+  inconnu: "var(--muted-foreground)",
+};
+
+const nombre = new Intl.NumberFormat("fr-FR");
+
+function libelleQuota(q: EtatQuota): string {
+  if (q.niveau === "inconnu") return "Exécutions du mois : indisponible";
+  const base = `Exécutions du mois : ${nombre.format(q.compte)} / ${nombre.format(q.plafond)} (${q.pourcentage} %)`;
+  if (q.niveau === "depasse") return `${base} · plafond atteint : proposer un pack supplémentaire`;
+  if (q.niveau === "alerte") return `${base} · 80 % atteint : prévenir le client`;
+  return base;
+}
 const bouton: React.CSSProperties = {
   font: "inherit",
   fontSize: 12,
@@ -93,7 +111,9 @@ function Ligne({ c }: { c: ClientItem }) {
         <span style={{ fontFamily: "monospace", fontSize: 11, color: "var(--muted-foreground)" }}>Inscrit le {c.inscrit}</span>
       </div>
       <div style={{ fontSize: 12, marginTop: 4, fontWeight: 600, color: COULEURS[c.statut] }}>{c.etat}</div>
-
+      {c.statut !== "attente" && (
+        <div style={{ fontSize: 12, marginTop: 4, color: COULEURS_QUOTA[c.executions.niveau] }}>{libelleQuota(c.executions)}</div>
+      )}
       <div style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
         {c.statut === "attente" && (
           <button type="button" disabled={pending} style={bouton} onClick={() => lancer(() => activerEssai(c.orgId))}>

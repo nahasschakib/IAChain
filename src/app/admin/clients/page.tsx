@@ -3,6 +3,8 @@ import AppShell from "@/components/AppShell";
 import ClientsAdmin, { type ClientItem, type PaiementItem } from "@/components/admin/ClientsAdmin";
 import { sql } from "@/lib/db";
 import { getTenantContext } from "@/lib/tenant";
+import { compterExecutionsDuMois } from "@/lib/quota-executions";
+import { etatQuota } from "@/lib/quota-regle";
 
 export const dynamic = "force-dynamic";
 
@@ -29,9 +31,18 @@ export default async function AdminClientsPage() {
     WHERE is_platform = false
     ORDER BY created_at DESC
   `;
-  
+  // Exécutions réussies du mois par client (quota d'équité de 1 000, alerte à 80 %).
+  let compteurs: Map<string, number> | null = null;
+  try {
+    compteurs = await compterExecutionsDuMois(rows.map((r) => r.org_id as string));
+  } catch (e) {
+    console.error("AdminClientsPage compteurs", e);
+  }
   const clients: ClientItem[] = rows.map((r) => {
-    const base = { orgId: r.org_id as string, nom: r.name as string, inscrit: jour(r.created_at) };
+    const executions = compteurs
+      ? etatQuota(compteurs.get(r.org_id as string) ?? 0)
+      : etatQuota(Number.NaN);
+    const base = { orgId: r.org_id as string, nom: r.name as string, inscrit: jour(r.created_at), executions };
     if (r.status === "suspendu") return { ...base, statut: "suspendu", etat: "Suspendu" };
     if (r.status !== "actif") return { ...base, statut: "attente", etat: "En attente d'activation" };
     const paye = r.paye_jusqu_au ? new Date(r.paye_jusqu_au as string) : null;
