@@ -5,6 +5,7 @@ import { calculerFacture, ecartsAvecDevis, lireDevisFacturable, type LigneDevis 
 import { construireUbl, UBL_PROFIL_LIBELLE, type FacturePourUbl } from "@/lib/karima-ubl";
 import { getPolitiqueActive } from "@/lib/politique-tarifaire";
 import { controlerFacture, lireControleDevis } from "@/lib/nadia";
+import { refusFacturation } from "@/lib/karima-blocage";
 
 type Ctx = { orgId: string; userId: string };
 
@@ -158,17 +159,10 @@ export async function executeKarima(
       ? await sql`SELECT result FROM agent_runs WHERE id = ${val.nadia_run_id as number} AND org_id = ${orgId} AND status = 'ok'`
       : [];
     const ctrlDevis = nrun[0] ? lireControleDevis(nrun[0].result) : null;
-        if (!ctrlDevis) {
-      await noterRefus(
-        orgId,
-        validationId,
-        "À contrôler manuellement",
-        "Le contrôle de remise de Nadia sur ce devis est introuvable ou illisible",
-        "Relancer le contrôle de Nadia sur la proposition, puis faire valider le devis."
-      );
-      return echec(
-        "Le contrôle de remise de Nadia sur ce devis est introuvable ou illisible. Action corrective : relancer le contrôle de Nadia sur la proposition, puis faire valider le devis."
-      );
+    if (!ctrlDevis) {
+      const refus = refusFacturation(null)!;
+      await noterRefus(orgId, validationId, refus.verdict, refus.motif, refus.action);
+      return echec(refus.message);
     }
     let politique;
     try {
@@ -178,11 +172,10 @@ export async function executeKarima(
       return echec("Politique tarifaire illisible (erreur technique). Réessayez dans un instant.");
     }
     const controle = controlerFacture(politique, ctrlDevis, devis.remise_pct, val.nadia_run_id as number);
-    if (controle.verdict !== "Conforme") {
-       await noterRefus(orgId, validationId, controle.verdict, controle.motif, controle.action_corrective ?? null);
-      return echec(
-        `Facture refusée : ${controle.motif}. Action corrective : ${controle.action_corrective ?? "contrôle manuel requis."}`
-      );
+    const refus = refusFacturation(controle);
+    if (refus) {
+      await noterRefus(orgId, validationId, refus.verdict, refus.motif, refus.action);
+      return echec(refus.message);
     }
 
     // 3. Brand kit de l'organisation (émetteur).
