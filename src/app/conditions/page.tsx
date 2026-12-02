@@ -6,7 +6,7 @@ export default function ConditionsPage() {
   return (
     <LegalPage
       titre="Conditions d'utilisation"
-      miseAJour="16 novembre 2026"
+      miseAJour="2 décembre 2026"
       intro="Ces conditions encadrent l'utilisation d'IAChain, plateforme d'agents IA pour les processus métier éditée par SOCYTAY SARL (Maroc). En utilisant le service, vous les acceptez."
       autre={{ href: "/confidentialite", label: "Politique de confidentialité" }}
       sections={[
@@ -19,7 +19,7 @@ export default function ConditionsPage() {
         {
           titre: "2. Accès et compte",
           paragraphes: [
-            "L'accès est réservé aux professionnels. L'ouverture de l'accès à la plateforme est validée par l'équipe IAChain, après confirmation du règlement de l'abonnement. Vous êtes responsable de la confidentialité de vos identifiants et des actions réalisées avec votre compte.",
+            "L'accès est réservé aux professionnels. Après votre inscription, votre accès est en attente : il est ouvert par l'équipe IAChain, qui active alors une période d'essai de 14 jours. À l'issue de l'essai, l'accès se poursuit après confirmation du règlement de l'abonnement ; à défaut, il est suspendu. Vous êtes responsable de la confidentialité de vos identifiants et des actions réalisées avec votre compte.",
           ],
         },
         {
@@ -32,6 +32,7 @@ export default function ConditionsPage() {
           titre: "4. Contenus générés par l'IA",
           paragraphes: [
             "Les résultats produits par les agents sont des aides à la décision et peuvent comporter des erreurs. Vous restez responsable de leur vérification avant toute utilisation, envoi ou décision. IAChain prévoit des étapes d'approbation humaine, qu'il vous appartient d'utiliser.",
+            "Lorsque vous accordez à un agent une autonomie d'action (par exemple l'envoi d'e-mails sans validation préalable), vous restez responsable des actions réalisées dans ce cadre.",
           ],
         },
         {

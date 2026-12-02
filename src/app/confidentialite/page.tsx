@@ -6,14 +6,15 @@ export default function ConfidentialitePage() {
   return (
     <LegalPage
       titre="Politique de confidentialité"
-      miseAJour="16 novembre 2026"
+      miseAJour="2 décembre 2026"
       intro="IAChain est une plateforme d'agents IA pour les processus métier, éditée par SOCYTAY SARL (Maroc). Cette page explique quelles données personnelles nous traitons, pourquoi, et quels sont vos droits."
       autre={{ href: "/conditions", label: "Conditions d'utilisation" }}
       sections={[
         {
-          titre: "1. Responsable du traitement",
+          titre: "1. Responsable du traitement et sous-traitant",
           paragraphes: [
-            "Le responsable du traitement est SOCYTAY SARL, éditeur d'IAChain. Pour toute question relative à vos données : contact@socytay.ma.",
+            "Pour vos données de compte, d'organisation et de fonctionnement (rubrique 2), le responsable du traitement est SOCYTAY SARL, éditeur d'IAChain. Pour toute question relative à vos données : contact@socytay.ma.",
+            "Les contenus que vous confiez à la plateforme peuvent contenir des données personnelles de vos propres clients, contacts ou salariés. Pour ces contenus, vous restez responsable du traitement et SOCYTAY SARL agit comme sous-traitant : nous les traitons uniquement sur vos instructions et pour fournir le service, nous en assurons la confidentialité et la sécurité, et nous les supprimons ou vous les restituons à la fin du contrat (rubrique 6). Il vous appartient de disposer d'une base légale pour ces données, d'informer les personnes concernées et d'accomplir vos propres formalités auprès de la CNDP lorsque la loi l'exige.",
           ],
         },
         {
@@ -41,13 +42,17 @@ export default function ConfidentialitePage() {
         {
           titre: "5. Prestataires et transferts",
           paragraphes: [
-            "Pour fournir le service, nous faisons appel à des prestataires techniques : Vercel (hébergement de l'application), Neon (base de données), Clerk (authentification), Anthropic (traitement par des modèles d'IA) et un moteur de recherche web pour les fonctions de veille. Ces prestataires traitent les données pour notre compte et selon nos instructions. Certaines données peuvent donc être traitées hors du Maroc.",
+            "Pour fournir le service, nous faisons appel à des prestataires techniques : Vercel (hébergement de l'application), Neon (base de données), Clerk (authentification), Anthropic (traitement par des modèles d'IA) et Brave Search (moteur de recherche web, qui reçoit les requêtes des fonctions de veille). Ces prestataires traitent les données pour notre compte et selon nos instructions. Certaines données peuvent donc être traitées hors du Maroc, notamment aux États-Unis.",
           ],
         },
         {
           titre: "6. Conservation",
           paragraphes: [
-            "Vos données sont conservées pendant la durée de votre abonnement, puis supprimées ou anonymisées dans un délai raisonnable après sa fin, sauf obligation légale de conservation (notamment comptable et fiscale).",
+            "Pendant votre essai ou votre abonnement, vos données sont conservées pour la durée du service. À la fin de l'essai ou de l'abonnement, la durée de conservation dépend de leur nature :",
+            "Contenus que vous nous confiez (documents, e-mails, demandes, résultats et historique d'exécution des agents) : supprimés 90 jours après la fin, ce délai vous permettant de les récupérer.",
+            "Données de compte, d'organisation et d'approbation, et journaux ne contenant pas de contenus : conservés 5 ans, à titre de preuve du contrat et pour la durée de prescription, puis supprimés ou anonymisés.",
+            "Données de facturation et documents comptables : conservés 10 ans, conformément aux obligations légales comptables et fiscales.",
+            "Sur demande écrite, nous supprimons vos contenus avant ces délais, sous réserve de ces obligations.",
           ],
         },
         {
